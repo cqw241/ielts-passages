@@ -1441,6 +1441,39 @@ summary:hover {
   margin-top:14px
 }
 
+.listening-extension {
+  margin:0 0 24px;
+  font-size:1rem;
+  line-height:1.6
+}
+
+.listening-extension>p {
+  margin:0 0 12px;
+  font-size:inherit
+}
+
+.listening-extension>p.eyebrow {
+  font-size:.75rem
+}
+
+.listening-extension h2 {
+  margin:0 0 8px;
+  font-size:1.25rem
+}
+
+.listening-extension ol {
+  margin:8px 0;
+  padding-inline-start:1.4em
+}
+
+.listening-extension li+li {
+  margin-top:6px
+}
+
+.listening-extension summary {
+  cursor:pointer
+}
+
 .revision-table>div {
   display:flex;
   align-items:center;

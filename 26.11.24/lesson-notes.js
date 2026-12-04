@@ -1,5 +1,18 @@
 window.LESSON_NOTES = {
   intro: "Jensen Huang’s reinstatement reversed Nvidia’s earlier position. Read how investor relief, political pressure and continuing oversight put the board’s independence to the test.",
+  listeningAfter: {
+    P6: {
+      date: "3 December 2026",
+      title: "Listen to the Senate exchange",
+      context: "In this follow-up to P6, Senator Mark Warner asks Jensen Huang about a difference between his House and Senate opening statements.",
+      url: "https://www.senate.gov/isvp/?comm=banking&filename=banking120326&stt=1%3A12%3A27",
+      range: "1:12:27–1:13:17",
+      questions: [
+        ["What claim did Senator Warner say Huang had left out of his Senate opening statement?", "That Nvidia had complied with all U.S. export controls."],
+        ["How did Huang explain the change?", "He said he saw the second opening statement as a chance to add more content."]
+      ]
+    }
+  },
   learningRecommendations: {
     "01": {goal:"active", reason:"Use reverse course to explain how a policy or decision changed direction."},
     "02": {goal:"active", reason:"Use take credit for with a noun or an -ing form to identify an achievement someone claims."},
