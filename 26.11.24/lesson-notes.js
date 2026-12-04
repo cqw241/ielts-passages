@@ -7,6 +7,7 @@ window.LESSON_NOTES = {
       context: "In this follow-up to P6, Senator Mark Warner asks Jensen Huang about a difference between his House and Senate opening statements.",
       url: "https://www.senate.gov/isvp/?comm=banking&filename=banking120326&stt=1%3A12%3A27",
       range: "1:12:27–1:13:17",
+      audio: "audio/senate-exchange.mp3",
       questions: [
         ["What claim did Senator Warner say Huang had left out of his Senate opening statement?", "That Nvidia had complied with all U.S. export controls."],
         ["How did Huang explain the change?", "He said he saw the second opening statement as a chance to add more content."]

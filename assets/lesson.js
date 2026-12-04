@@ -177,7 +177,9 @@
       <p class="eyebrow">LISTENING FOLLOW-UP · ${esc(activity.date)}</p>
       <h2 id="${esc(heading)}">${esc(activity.title)}</h2>
       <p>${esc(activity.context)}</p>
-      <p><a class="source-link" href="${esc(activity.url)}" target="_blank" rel="noopener noreferrer">Play the official Senate replay (opens in a new tab)</a> · ${esc(activity.range)}. Listen once, then replay with English captions if needed.</p>
+      ${activity.audio?`<audio controls preload="none" src="${esc(activity.audio)}" aria-label="Play the 50-second Senate exchange"></audio>
+      <p><a class="source-link" href="${esc(activity.audio)}">Open the audio file</a></p>`:''}
+      <p>Source: <a class="source-link" href="${esc(activity.url)}" target="_blank" rel="noopener noreferrer">Official U.S. Senate replay (opens in a new tab)</a> · ${esc(activity.range)}.</p>
       <ol>${activity.questions.map(([question])=>`<li>${esc(question)}</li>`).join('')}</ol>
       <details><summary>Show sample answers</summary><ol>${activity.questions.map(([,answer])=>`<li>${esc(answer)}</li>`).join('')}</ol></details>
     </section>`;
@@ -248,6 +250,7 @@
     if(!renderers[view] || !views.some(v=>v[0]===view))view='overview';
     if(current==='reading'&&view!=='reading')articleAudio?.pause();
     if(current!==view || !document.querySelector('#main').children.length) {
+      document.querySelectorAll('.listening-extension audio').forEach(audio=>audio.pause());
       stopTimer(false);current=view;document.querySelector('#main').innerHTML=renderers[view]();
       document.querySelectorAll('[data-view]').forEach(el=>{const active=el.dataset.view===view;el.classList.toggle('active',active);if(active)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');});
       document.querySelector('#breadcrumb-current').textContent=views.find(v=>v[0]===view)[2];

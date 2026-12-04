@@ -36,6 +36,12 @@ for(const {folder} of manifest.lessons){
  for(const name of ['index.html','lesson-data.js','lesson-notes.js',lesson.sourceFile])copy(folder+'/'+name);
  for(const name of fs.readdirSync(path.join(root,folder,'images')))if(name.endsWith('.webp'))copy(folder+'/images/'+name);
  if(lesson.audio)copy(folder+'/'+lesson.audio);
+ vm.runInNewContext(fs.readFileSync(path.join(root,folder,'lesson-notes.js'),'utf8'),context);
+ const activities=Object.values(context.window.LESSON_NOTES?.listeningAfter || {});
+ for(const file of new Set(activities.map(activity=>activity.audio).filter(Boolean))){
+  if(!/^audio\/[a-z0-9-]+\.mp3$/.test(file))throw new Error('Invalid listening audio path: '+file);
+  copy(folder+'/'+file);
+ }
 }
 // Only public Supabase configuration is emitted. Never bundle private backups.
 const localSync = {window:{}};
